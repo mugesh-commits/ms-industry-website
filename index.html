@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="MS INDUSTRY — Technology, AI and Innovation.">
+<title>MS INDUSTRY | Official Website</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#070b14;color:#f4f8ff;font-family:Arial,sans-serif;line-height:1.7}
+a{text-decoration:none;color:inherit}
+.container{width:90%;max-width:1120px;margin:auto}
+:root{--cyan:#00d9ff;--muted:#9baabd}
+
+header{position:sticky;top:0;z-index:10;background:#070b14ed;border-bottom:1px solid #18334a;backdrop-filter:blur(12px)}
+nav{min-height:75px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--cyan)}
+.menu{display:none;background:none;color:white;border:1px solid #31516a;padding:7px 12px;border-radius:6px;font-size:20px}
+
+.hero{min-height:620px;display:flex;align-items:center;background:radial-gradient(ellipse at 80% 40%,#0066aa44,transparent 50%),radial-gradient(ellipse at 15% 90%,#00d9ff18,transparent 45%)}
+.hero-content{max-width:760px;padding:100px 0}
+.tag{color:var(--cyan);font-size:12px;font-weight:bold;letter-spacing:4px}
+h1{font-size:clamp(43px,8vw,82px);line-height:1.08;margin:22px 0;letter-spacing:-3px}
+h1 span{color:var(--cyan);text-shadow:0 0 30px #00d9ff66}
+.hero p{max-width:600px;color:var(--muted);font-size:17px;margin-bottom:30px}
+.buttons{display:flex;flex-wrap:wrap;gap:13px}
+.btn{display:inline-block;padding:13px 23px;border-radius:5px;font-size:13px;font-weight:bold;transition:.25s}
+.primary{background:var(--cyan);color:#06101a}
+.primary:hover{background:white;transform:translateY(-3px)}
+.outline{border:1px solid var(--cyan);color:var(--cyan)}
+
+section{padding:85px 0}
+.heading{text-align:center;max-width:700px;margin:0 auto 45px}
+.heading h2{font-size:clamp(28px,5vw,42px);margin:10px 0}
+.heading p{color:var(--muted)}
+.about{background:#0a111e;border-block:1px solid #14243a}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about h2{font-size:36px;line-height:1.2;margin:14px 0}
+.about p{color:var(--muted);margin-top:13px}
+.visual{min-height:280px;display:grid;place-items:center;border:1px solid #00d9ff55;border-radius:14px;background:radial-gradient(circle,#00d9ff25,transparent 65%),#0d1727}
+.visual strong{font-size:clamp(60px,12vw,105px);color:var(--cyan);text-shadow:0 0 30px #00d9ff88}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:28px 23px;border:1px solid #1d344c;border-radius:12px;background:linear-gradient(145deg,#101c2d,#0a111e);transition:.3s}
+.card:hover{transform:translateY(-6px);border-color:var(--cyan)}
+.card .icon{font-size:32px;margin-bottom:14px}
+.card h3{margin-bottom:9px}
+.card p{font-size:14px;color:var(--muted)}
+
+.jarvis{background:radial-gradient(ellipse at center,#0066aa30,transparent 65%),#090f1b;border-block:1px solid #18334a}
+.jarvis-box{max-width:850px;margin:auto;text-align:center;padding:45px 22px;border:1px solid #00d9ff55;border-radius:16px;background:#0c1a2acc}
+.jarvis-name{font-size:clamp(45px,10vw,78px);font-weight:900;letter-spacing:8px;color:var(--cyan);text-shadow:0 0 30px #00d9ff77}
+.jarvis-box h3{font-size:24px;margin:12px 0}
+.jarvis-box p{color:var(--muted);max-width:600px;margin:0 auto 25px}
+.status{display:inline-block;border:1px solid #176c78;color:#56e6d0;padding:5px 13px;border-radius:30px;font-size:11px;letter-spacing:1px;margin-bottom:15px}
+
+.contact{text-align:center;background:#0a111e}
+.contact p{color:var(--muted);margin:15px auto 25px;max-width:600px}
+footer{padding:28px 0;border-top:1px solid #18334a;text-align:center;color:var(--muted);font-size:12px}
+footer span{color:var(--cyan)}
+
+@media(max-width:750px){
+ .links{display:none;position:absolute;top:75px;left:0;width:100%;background:#0a111e;padding:20px;flex-direction:column;gap:16px;border-bottom:1px solid #18334a}
+ .links.open{display:flex}
+ .menu{display:block}
+ .about-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+ .hero{min-height:560px}
+ section{padding:65px 0}
+ .about h2{font-size:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+<a class="logo" href="#home">MS <span>INDUSTRY</span></a>
+<button class="menu" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+<div class="links" id="links">
+<a href="#home" onclick="closeMenu()">Home</a>
+<a href="#about" onclick="closeMenu()">About</a>
+<a href="#products" onclick="closeMenu()">Products</a>
+<a href="#jarvis" onclick="closeMenu()">JARVIS</a>
+<a href="#innovation" onclick="closeMenu()">Innovation</a>
+<a href="#contact" onclick="closeMenu()">Contact</a>
+</div>
+</nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+<div class="tag">TECHNOLOGY • INNOVATION • FUTURE</div>
+<h1>BUILDING<br>THE <span>FUTURE.</span></h1>
+<p>Welcome to MS INDUSTRY. Exploring the possibilities of technology, artificial intelligence and intelligent digital experiences.</p>
+<div class="buttons">
+<a href="#products" class="btn primary">EXPLORE OUR WORK ↗</a>
+<a href="#about" class="btn outline">DISCOVER MS INDUSTRY</a>
+</div>
+</div>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="container about-grid">
+<div>
+<div class="tag">WHO WE ARE</div>
+<h2>Innovation begins with a vision.</h2>
+<p>MS INDUSTRY is an emerging technology initiative focused on building innovative digital solutions and exploring the future of artificial intelligence.</p>
+<p>Our vision is to transform ambitious ideas into useful technology that makes everyday life smarter, simpler and more connected.</p>
+</div>
+<div class="visual"><strong>MS</strong></div>
+</div>
+</section>
+
+<section id="products">
+<div class="container">
+<div class="heading">
+<div class="tag">WHAT WE ARE BUILDING</div>
+<h2>Our Technology</h2>
+<p>Exploring intelligent solutions for tomorrow.</p>
+</div>
+<div class="cards">
+<div class="card">
+<div class="icon">◈</div>
+<h3>Artificial Intelligence</h3>
+<p>Exploring intelligent systems and AI-powered digital experiences.</p>
+</div>
+<div class="card">
+<div class="icon">⌘</div>
+<h3>Digital Technology</h3>
+<p>Creating modern software experiences with a focus on usability and innovation.</p>
+</div>
+<div class="card">
+<div class="icon">◎</div>
+<h3>Future Innovation</h3>
+<p>Turning ambitious ideas into technology projects for the future.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="jarvis" id="jarvis">
+<div class="container">
+<div class="jarvis-box">
+<div class="status">● FEATURED PROJECT</div>
+<div class="jarvis-name">JARVIS</div>
+<h3>Your Intelligent AI Assistant</h3>
+<p>JARVIS is an ambitious AI assistant project developed under MS INDUSTRY. Its vision is to bring intelligent assistance, voice interaction and connected experiences together in one ecosystem.</p>
+<a href="#contact" class="btn primary">LEARN MORE ↗</a>
+</div>
+</div>
+</section>
+
+<section id="innovation">
+<div class="container">
+<div class="heading">
+<div class="tag">LOOKING AHEAD</div>
+<h2>Innovation Without Limits</h2>
+<p>Our journey is about continuous learning, exploration and building meaningful technology.</p>
+</div>
+<div class="cards">
+<div class="card">
+<div class="icon">✦</div>
+<h3>Research</h3>
+<p>Exploring emerging technologies and new possibilities.</p>
+</div>
+<div class="card">
+<div class="icon">⌁</div>
+<h3>Development</h3>
+<p>Building and improving digital projects through experimentation.</p>
+</div>
+<div class="card">
+<div class="icon">∞</div>
+<h3>Future Vision</h3>
+<p>Working towards a smarter and more connected technological world.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="tag">GET IN TOUCH</div>
+<h2>Let's Build the Future.</h2>
+<p>Interested in MS INDUSTRY or the JARVIS project? We look forward to connecting with you.</p>
+<a href="mailto:YOUR_EMAIL@gmail.com" class="btn primary">CONTACT MS INDUSTRY ↗</a>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+<p>© <span id="year"></span> <span>MS INDUSTRY</span>. All rights reserved.</p>
+<p>Technology • Innovation • Future</p>
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+ document.getElementById("links").classList.toggle("open");
+}
+function closeMenu(){
+ document.getElementById("links").classList.remove("open");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+
+</body>
+</html>
