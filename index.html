@@ -5,179 +5,299 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b16">
-<meta name="description" content="MS INDUSTRIES is a technology and innovation company focused on artificial intelligence, intelligent software, automation and next-generation digital solutions.">
+<meta name="description" content="MS INDUSTRIES is an emerging technology company developing intelligent software, artificial intelligence and next-generation digital solutions.">
+<meta name="keywords" content="MS INDUSTRIES, JARVIS AI, Artificial Intelligence, Software Development, Technology">
+<meta name="author" content="MS INDUSTRIES">
 <title>MS INDUSTRIES | Engineering the Future</title>
 
 <style>
-:root {
-  --bg:#050b16;
-  --panel:#0b1728;
-  --cyan:#00e5ff;
-  --blue:#3478ff;
-  --text:#f1f7ff;
-  --muted:#9aadc5;
-  --line:rgba(0,229,255,.16);
+:root{
+ --bg:#050b16;
+ --panel:#0b1728;
+ --panel2:#0e2036;
+ --cyan:#00e5ff;
+ --blue:#3478ff;
+ --text:#f1f7ff;
+ --muted:#9aadc5;
+ --line:rgba(0,229,255,.16);
 }
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{
-  background:var(--bg);color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
-  overflow-x:hidden;
+ background:var(--bg);color:var(--text);
+ font-family:Arial,Helvetica,sans-serif;
+ line-height:1.7;overflow-x:hidden;
 }
 a{text-decoration:none;color:inherit}
+button,input,textarea{font:inherit}
 .container{width:min(1160px,90%);margin:auto}
+
+/* NAVIGATION */
 header{
-  position:fixed;top:0;width:100%;z-index:100;
-  background:rgba(5,11,22,.88);backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line);
+ position:fixed;top:0;width:100%;z-index:1000;
+ background:rgba(5,11,22,.92);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--line);
 }
 .nav{
-  min-height:76px;display:flex;align-items:center;
-  justify-content:space-between;gap:20px;
+ min-height:76px;display:flex;align-items:center;
+ justify-content:space-between;gap:20px;
 }
 .logo{font-size:22px;font-weight:900;letter-spacing:2px}
 .logo span{color:var(--cyan)}
-.nav-links{display:flex;gap:26px;align-items:center}
-.nav-links a{font-size:13px;color:#c3d3e7;transition:.3s}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{
+ font-size:12px;color:#c3d3e7;
+ letter-spacing:1px;transition:.3s;
+}
 .nav-links a:hover{color:var(--cyan)}
 .menu-btn{
-  display:none;background:none;border:1px solid var(--line);
-  color:var(--cyan);padding:8px 12px;border-radius:8px;font-size:20px;
+ display:none;background:none;border:1px solid var(--line);
+ color:var(--cyan);padding:7px 12px;border-radius:8px;
+ font-size:20px;cursor:pointer;
 }
+
+/* BUTTONS */
+.btn{
+ display:inline-flex;align-items:center;justify-content:center;
+ padding:13px 23px;border-radius:6px;
+ font-size:12px;font-weight:bold;letter-spacing:1px;
+ border:1px solid var(--cyan);transition:.3s;cursor:pointer;
+}
+.btn.primary{background:var(--cyan);color:#00121a}
+.btn.secondary{color:var(--cyan)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,229,255,.2)}
+
+/* HERO */
 .hero{
-  min-height:100vh;display:flex;align-items:center;position:relative;
-  padding:130px 0 90px;overflow:hidden;
-  background:
-  radial-gradient(ellipse at 75% 45%,rgba(0,125,255,.18),transparent 40%),
-  linear-gradient(135deg,#050b16,#08182b 65%,#050b16);
+ min-height:100vh;display:flex;align-items:center;
+ position:relative;padding:140px 0 90px;overflow:hidden;
+ background:
+ radial-gradient(ellipse at 78% 45%,rgba(0,125,255,.2),transparent 42%),
+ linear-gradient(135deg,#050b16,#08182b 65%,#050b16);
 }
 .hero:before{
-  content:"";position:absolute;inset:0;opacity:.22;
-  background-image:linear-gradient(rgba(0,229,255,.1) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(0,229,255,.1) 1px,transparent 1px);
-  background-size:48px 48px;
-  mask-image:linear-gradient(to bottom,black,transparent);
+ content:"";position:absolute;inset:0;opacity:.2;
+ background-image:
+ linear-gradient(rgba(0,229,255,.1) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,229,255,.1) 1px,transparent 1px);
+ background-size:48px 48px;
+ mask-image:linear-gradient(to bottom,black,transparent);
 }
 .hero-content{position:relative;z-index:2;max-width:760px}
 .tag{
-  color:var(--cyan);font-size:12px;letter-spacing:4px;
-  font-weight:bold;margin-bottom:22px;
+ color:var(--cyan);font-size:11px;letter-spacing:4px;
+ font-weight:bold;margin-bottom:22px;
 }
-.hero h1{font-size:clamp(43px,7vw,82px);line-height:1.08;letter-spacing:-2px}
+.hero h1{
+ font-size:clamp(43px,7vw,82px);
+ line-height:1.08;letter-spacing:-2px;
+}
 .hero h1 span{
-  background:linear-gradient(90deg,var(--cyan),#6e9fff);
-  -webkit-background-clip:text;color:transparent;
+ background:linear-gradient(90deg,var(--cyan),#6e9fff);
+ -webkit-background-clip:text;color:transparent;
 }
 .hero p{max-width:650px;color:#b5c7dc;font-size:17px;margin:26px 0 32px}
 .actions{display:flex;gap:14px;flex-wrap:wrap}
-.btn{
-  display:inline-block;padding:13px 23px;border-radius:6px;
-  font-size:13px;font-weight:bold;letter-spacing:1px;
-  border:1px solid var(--cyan);transition:.3s;
-}
-.btn.primary{background:var(--cyan);color:#00121a}
-.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,229,255,.2)}
-.btn.secondary{color:var(--cyan)}
 .hero-orb{
-  position:absolute;width:310px;height:310px;border-radius:50%;
-  right:9%;top:30%;border:1px solid rgba(0,229,255,.45);
-  box-shadow:0 0 60px rgba(0,229,255,.12),inset 0 0 60px rgba(0,229,255,.1);
-  animation:float 5s ease-in-out infinite;
+ position:absolute;width:310px;height:310px;border-radius:50%;
+ right:9%;top:30%;border:1px solid rgba(0,229,255,.45);
+ box-shadow:0 0 60px rgba(0,229,255,.12),inset 0 0 60px rgba(0,229,255,.1);
+ animation:float 6s ease-in-out infinite;
 }
 .hero-orb:before,.hero-orb:after{
-  content:"";position:absolute;border:1px solid rgba(0,229,255,.3);
-  border-radius:50%;inset:25px;transform:rotateX(65deg) rotateY(20deg);
+ content:"";position:absolute;border:1px solid rgba(0,229,255,.3);
+ border-radius:50%;inset:25px;
+ transform:rotateX(65deg) rotateY(20deg);
 }
 .hero-orb:after{inset:55px;transform:rotateX(-65deg) rotateY(-30deg)}
 .orb-core{
-  position:absolute;inset:38%;border-radius:50%;
-  background:var(--cyan);box-shadow:0 0 35px var(--cyan);
+ position:absolute;inset:38%;border-radius:50%;
+ background:var(--cyan);box-shadow:0 0 35px var(--cyan);
 }
 @keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+
+/* GENERAL SECTIONS */
 section{padding:100px 0;position:relative}
-.section-label{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:bold}
-.section-title{font-size:clamp(30px,4vw,47px);line-height:1.2;margin:13px 0 20px}
+.section-label{
+ color:var(--cyan);font-size:11px;
+ letter-spacing:4px;font-weight:bold;
+}
+.section-title{
+ font-size:clamp(30px,4vw,47px);
+ line-height:1.2;margin:13px 0 20px;
+}
 .section-desc{color:var(--muted);max-width:720px}
 .center{text-align:center}
 .center .section-desc{margin:0 auto}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+.highlight{color:var(--cyan)}
+.grid{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:20px;margin-top:42px;
+}
+
+/* CARDS */
 .card{
-  background:linear-gradient(145deg,rgba(15,34,57,.95),rgba(7,17,31,.95));
-  border:1px solid var(--line);border-radius:12px;padding:27px;
-  transition:.35s;position:relative;overflow:hidden;
+ background:linear-gradient(145deg,rgba(15,34,57,.95),rgba(7,17,31,.95));
+ border:1px solid var(--line);border-radius:12px;
+ padding:27px;transition:.35s;
+ position:relative;overflow:hidden;
 }
 .card:hover{transform:translateY(-7px);border-color:var(--cyan)}
 .card-icon{font-size:30px;margin-bottom:15px}
 .card h3{font-size:19px;margin-bottom:10px}
 .card p{font-size:14px;color:var(--muted)}
-.about-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
-.about-visual{
-  min-height:350px;border:1px solid var(--line);border-radius:15px;
-  display:grid;place-items:center;
-  background:radial-gradient(circle,rgba(0,229,255,.12),transparent 60%),#091729;
-  position:relative;overflow:hidden;
+
+/* ABOUT */
+.about-layout{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ gap:55px;align-items:center;
 }
-.about-visual strong{font-size:clamp(30px,5vw,55px);letter-spacing:5px;color:var(--cyan)}
-.about-visual small{position:absolute;bottom:25px;color:var(--muted);letter-spacing:3px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.stat{padding:18px 8px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.about-visual{
+ min-height:350px;border:1px solid var(--line);
+ border-radius:15px;display:grid;place-items:center;
+ background:radial-gradient(circle,rgba(0,229,255,.12),transparent 60%),#091729;
+ position:relative;overflow:hidden;
+}
+.about-visual strong{
+ font-size:clamp(30px,5vw,55px);
+ letter-spacing:5px;color:var(--cyan);
+}
+.about-visual small{
+ position:absolute;bottom:25px;color:var(--muted);
+ letter-spacing:3px;
+}
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin-top:28px;
+}
+.stat{
+ padding:18px 8px;border:1px solid var(--line);
+ border-radius:8px;text-align:center;
+}
 .stat strong{display:block;color:var(--cyan);font-size:22px}
-.stat span{font-size:11px;color:var(--muted)}
-.highlight{color:var(--cyan)}
+.stat span{font-size:10px;color:var(--muted)}
+
+/* PRODUCTS */
 .product-card{padding:0}
 .product-art{
-  height:190px;display:grid;place-items:center;
-  background:radial-gradient(circle,rgba(0,229,255,.17),transparent 65%),#091729;
-  font-size:58px;border-bottom:1px solid var(--line);
+ height:190px;display:grid;place-items:center;
+ background:radial-gradient(circle,rgba(0,229,255,.17),transparent 65%),#091729;
+ font-size:58px;border-bottom:1px solid var(--line);
+ color:var(--cyan);
 }
 .product-info{padding:25px}
-.status{display:inline-block;font-size:10px;color:var(--cyan);
-  border:1px solid var(--line);padding:4px 9px;border-radius:20px;margin-bottom:12px}
-.feature-list{list-style:none;margin-top:20px}
-.feature-list li{color:#c2d3e6;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
-.feature-list li:before{content:"✦";color:var(--cyan);margin-right:10px}
-.banner{
-  background:linear-gradient(110deg,#09233b,#0b1a31);
-  border:1px solid var(--line);border-radius:16px;padding:55px;
-  display:flex;justify-content:space-between;align-items:center;gap:25px;
+.status{
+ display:inline-block;font-size:10px;color:var(--cyan);
+ border:1px solid var(--line);padding:4px 9px;
+ border-radius:20px;margin-bottom:12px;
 }
+.feature-list{list-style:none;margin-top:20px}
+.feature-list li{
+ color:#c2d3e6;padding:8px 0;
+ border-bottom:1px solid rgba(255,255,255,.06);
+ font-size:13px;
+}
+.feature-list li:before{content:"✦";color:var(--cyan);margin-right:10px}
+
+/* JARVIS FEATURE */
+.jarvis-feature{
+ background:linear-gradient(110deg,#09233b,#0b1a31);
+ border:1px solid var(--line);border-radius:16px;
+ padding:45px;display:grid;
+ grid-template-columns:1fr 1fr;gap:35px;align-items:center;
+}
+.jarvis-visual{
+ min-height:260px;border:1px solid var(--line);
+ border-radius:12px;display:grid;place-items:center;
+ background:radial-gradient(circle,rgba(0,229,255,.15),transparent 65%);
+}
+.jarvis-visual span{
+ font-size:90px;color:var(--cyan);
+ text-shadow:0 0 35px rgba(0,229,255,.4);
+}
+
+/* ROADMAP */
 .roadmap{max-width:800px;margin:45px auto 0}
-.road-item{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:23px 0;border-bottom:1px solid var(--line)}
+.road-item{
+ display:grid;grid-template-columns:110px 1fr;
+ gap:22px;padding:23px 0;border-bottom:1px solid var(--line);
+}
 .road-item strong{color:var(--cyan)}
 .road-item p{color:var(--muted);font-size:14px}
-.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;margin-top:40px}
-.contact-box{background:var(--panel);border:1px solid var(--line);padding:30px;border-radius:12px}
+
+/* CONTACT */
+.contact-grid{
+ display:grid;grid-template-columns:.8fr 1.2fr;
+ gap:35px;margin-top:40px;
+}
+.contact-box{
+ background:var(--panel);border:1px solid var(--line);
+ padding:30px;border-radius:12px;
+}
 .contact-box p{color:var(--muted);font-size:14px;margin:12px 0}
 .contact-box a{color:var(--cyan);word-break:break-word}
 .contact-form input,.contact-form textarea{
-  width:100%;padding:14px;margin-bottom:14px;background:#071323;
-  border:1px solid var(--line);border-radius:6px;color:white;font:inherit;
+ width:100%;padding:14px;margin-bottom:14px;
+ background:#071323;border:1px solid var(--line);
+ border-radius:6px;color:white;outline:none;
+}
+.contact-form input:focus,.contact-form textarea:focus{
+ border-color:var(--cyan);
 }
 .contact-form textarea{min-height:130px;resize:vertical}
-footer{padding:35px 0;border-top:1px solid var(--line);background:#030812}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.form-note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* FOOTER */
+footer{
+ padding:35px 0;border-top:1px solid var(--line);
+ background:#030812;
+}
+.footer-row{
+ display:flex;justify-content:space-between;
+ gap:20px;flex-wrap:wrap;align-items:center;
+}
 footer p,footer a{font-size:12px;color:var(--muted)}
-.reveal{opacity:0;transform:translateY(25px);transition:.7s}
+
+/* ANIMATIONS */
+.reveal{
+ opacity:0;transform:translateY(25px);
+ transition:opacity .7s ease,transform .7s ease;
+}
 .reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
 @media(max-width:850px){
  .hero-orb{right:-120px;opacity:.35}
  .grid{grid-template-columns:repeat(2,1fr)}
- .about-layout,.contact-grid{grid-template-columns:1fr}
- .banner{padding:35px;flex-direction:column;align-items:flex-start}
+ .about-layout,.contact-grid,.jarvis-feature{grid-template-columns:1fr}
 }
 @media(max-width:650px){
  .nav-links{
   display:none;position:absolute;top:76px;left:0;width:100%;
-  background:#071323;padding:20px;flex-direction:column;align-items:flex-start;
+  background:#071323;padding:20px;
+  flex-direction:column;align-items:flex-start;
   border-bottom:1px solid var(--line);
  }
  .nav-links.open{display:flex}
  .menu-btn{display:block}
  .grid{grid-template-columns:1fr}
- .hero h1{font-size:48px}
+ .hero{min-height:90vh}
+ .hero h1{font-size:45px}
+ .hero p{font-size:15px}
  section{padding:75px 0}
- .stats{grid-template-columns:1fr 1fr 1fr}
+ .stats{grid-template-columns:repeat(3,1fr)}
  .road-item{grid-template-columns:80px 1fr;gap:10px}
+ .banner{padding:30px}
+ .jarvis-feature{padding:25px}
+ .footer-row{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important;
+ }
+ .reveal{opacity:1;transform:none}
 }
 </style>
 </head>
@@ -187,8 +307,8 @@ footer p,footer a{font-size:12px;color:var(--muted)}
 <header>
  <div class="container nav">
   <a class="logo" href="#home">MS <span>INDUSTRIES</span></a>
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-  <nav class="nav-links" id="navLinks">
+  <button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links" id="navLinks" aria-label="Main navigation">
    <a href="#home">HOME</a>
    <a href="#about">ABOUT</a>
    <a href="#technology">TECHNOLOGY</a>
@@ -200,40 +320,41 @@ footer p,footer a{font-size:12px;color:var(--muted)}
 </header>
 
 <main>
+
 <section class="hero" id="home">
  <div class="container">
   <div class="hero-content">
    <div class="tag">INNOVATION • TECHNOLOGY • FUTURE</div>
-   <h1>WELCOME TO<br>MS <span>INDUSTRIES</span></h1>
+   <h1>ENGINEERING<br>THE <span>FUTURE.</span></h1>
    <p>
-    We are building tomorrow through intelligent technology,
-    artificial intelligence, software innovation and next-generation
-    digital solutions. Our vision is to turn ambitious ideas into reality.
+    Welcome to MS INDUSTRIES. We are an emerging technology company
+    exploring artificial intelligence, intelligent software,
+    automation and next-generation digital solutions.
+    Our ambition is to transform ideas into useful technology.
    </p>
    <div class="actions">
-    <a class="btn primary" href="#about">EXPLORE OUR WORLD</a>
-    <a class="btn secondary" href="#products">OUR PROJECTS</a>
+    <a class="btn primary" href="#about">DISCOVER MS INDUSTRIES</a>
+    <a class="btn secondary" href="#products">EXPLORE PROJECTS</a>
    </div>
   </div>
  </div>
- <div class="hero-orb"><div class="orb-core"></div></div>
+ <div class="hero-orb" aria-hidden="true"><div class="orb-core"></div></div>
 </section>
 
 <section id="about">
  <div class="container about-layout">
   <div class="reveal">
    <div class="section-label">WHO WE ARE</div>
-   <h2 class="section-title">Building technology for a smarter tomorrow.</h2>
+   <h2 class="section-title">Building technology for a <span class="highlight">smarter tomorrow.</span></h2>
    <p class="section-desc">
     MS INDUSTRIES is an emerging technology company focused on
-    exploring and developing innovative digital products. We aim
-    to bring together intelligent software, automation and modern
-    engineering to solve real-world problems.
+    exploring and developing innovative digital products.
+    We aim to bring together intelligent software, automation
+    and modern engineering to solve real-world problems.
    </p>
    <p class="section-desc" style="margin-top:15px">
-    From AI-powered assistants to future-ready software platforms,
-    our focus is on creating useful, accessible and forward-thinking
-    technology.
+    Our journey begins with a simple belief: technology should
+    be useful, accessible, reliable and designed around people.
    </p>
    <div class="stats">
     <div class="stat"><strong>AI</strong><span>INTELLIGENCE</span></div>
@@ -257,7 +378,7 @@ footer p,footer a{font-size:12px;color:var(--muted)}
    <article class="card reveal">
     <div class="card-icon">◎</div>
     <h3>Our Vision</h3>
-    <p>To become a recognized technology company creating intelligent products that make everyday life and work smarter.</p>
+    <p>To grow into a technology company creating intelligent products that make everyday life and work smarter.</p>
    </article>
    <article class="card reveal">
     <div class="card-icon">⌘</div>
@@ -267,7 +388,7 @@ footer p,footer a{font-size:12px;color:var(--muted)}
    <article class="card reveal">
     <div class="card-icon">✧</div>
     <h3>Our Values</h3>
-    <p>Creativity, continuous learning, responsible innovation, reliability and a commitment to meaningful progress.</p>
+    <p>Creativity, continuous learning, responsible innovation, reliability and meaningful progress.</p>
    </article>
   </div>
  </div>
@@ -279,36 +400,12 @@ footer p,footer a{font-size:12px;color:var(--muted)}
   <h2 class="section-title">Technology & Innovation</h2>
   <p class="section-desc">Our areas of interest and development as we work towards future-ready solutions.</p>
   <div class="grid">
-   <article class="card reveal">
-    <div class="card-icon">🤖</div>
-    <h3>Artificial Intelligence</h3>
-    <p>Intelligent assistants, conversational systems, AI-powered workflows and useful automation experiences.</p>
-   </article>
-   <article class="card reveal">
-    <div class="card-icon">⚙️</div>
-    <h3>Software Engineering</h3>
-    <p>Modern applications, digital platforms and software designed around real user needs.</p>
-   </article>
-   <article class="card reveal">
-    <div class="card-icon">☁️</div>
-    <h3>Cloud Technology</h3>
-    <p>Exploring connected services, scalable infrastructure and secure digital experiences.</p>
-   </article>
-   <article class="card reveal">
-    <div class="card-icon">🔗</div>
-    <h3>Smart Automation</h3>
-    <p>Reducing repetitive work through intelligent processes and connected systems.</p>
-   </article>
-   <article class="card reveal">
-    <div class="card-icon">🛡️</div>
-    <h3>Digital Security</h3>
-    <p>Building with privacy, responsible data handling and security-conscious design in mind.</p>
-   </article>
-   <article class="card reveal">
-    <div class="card-icon">🚀</div>
-    <h3>Future Research</h3>
-    <p>Experimenting with emerging technologies and turning promising ideas into practical projects.</p>
-   </article>
+   <article class="card reveal"><div class="card-icon">🤖</div><h3>Artificial Intelligence</h3><p>Intelligent assistants, conversational systems, AI-powered workflows and automation.</p></article>
+   <article class="card reveal"><div class="card-icon">⚙️</div><h3>Software Engineering</h3><p>Modern applications, digital platforms and software designed around real user needs.</p></article>
+   <article class="card reveal"><div class="card-icon">☁️</div><h3>Cloud Technology</h3><p>Connected services, scalable infrastructure and secure digital experiences.</p></article>
+   <article class="card reveal"><div class="card-icon">🔗</div><h3>Smart Automation</h3><p>Reducing repetitive work through intelligent processes and connected systems.</p></article>
+   <article class="card reveal"><div class="card-icon">🛡️</div><h3>Digital Security</h3><p>Privacy-conscious design, responsible data handling and secure development practices.</p></article>
+   <article class="card reveal"><div class="card-icon">🚀</div><h3>Future Research</h3><p>Exploring emerging technologies and turning promising ideas into practical projects.</p></article>
   </div>
  </div>
 </section>
@@ -326,12 +423,13 @@ footer p,footer a{font-size:12px;color:var(--muted)}
     <div class="product-info">
      <span class="status">FLAGSHIP PROJECT • IN DEVELOPMENT</span>
      <h3>JARVIS AI</h3>
-     <p>An intelligent personal assistant concept designed to bring conversation, information and device interaction together.</p>
+     <p>An intelligent personal assistant being developed to bring AI conversations, information and connected-device interaction together.</p>
      <ul class="feature-list">
       <li>AI-powered conversations</li>
       <li>Voice-based interaction</li>
-      <li>Information and search assistance</li>
-      <li>Smart device interaction concepts</li>
+      <li>Information and web search assistance</li>
+      <li>Cross-device connectivity concepts</li>
+      <li>Personal productivity tools</li>
      </ul>
     </div>
    </article>
@@ -367,11 +465,31 @@ footer p,footer a{font-size:12px;color:var(--muted)}
  </div>
 </section>
 
+<section id="jarvis">
+ <div class="container">
+  <div class="jarvis-feature reveal">
+   <div>
+    <div class="section-label">OUR FLAGSHIP INITIATIVE</div>
+    <h2 class="section-title">Meet <span class="highlight">JARVIS.</span></h2>
+    <p class="section-desc">
+     JARVIS is our vision for a personal AI assistant that brings
+     intelligent conversations, voice interaction and connected
+     devices into one experience. It is currently under development.
+    </p>
+    <div class="actions" style="margin-top:25px">
+     <a class="btn primary" href="#contact">CONTACT US ABOUT JARVIS</a>
+    </div>
+   </div>
+   <div class="jarvis-visual"><span>◉</span></div>
+  </div>
+ </div>
+</section>
+
 <section id="industries">
  <div class="container center">
   <div class="section-label">WHERE WE AIM TO MAKE AN IMPACT</div>
   <h2 class="section-title">Technology without boundaries.</h2>
-  <p class="section-desc">Areas where our future products and research could create useful possibilities.</p>
+  <p class="section-desc">Areas where future products and research could create useful possibilities.</p>
   <div class="grid">
    <article class="card reveal"><div class="card-icon">🏢</div><h3>Business</h3><p>Smarter digital workflows and productivity tools.</p></article>
    <article class="card reveal"><div class="card-icon">🎓</div><h3>Education</h3><p>Accessible technology for learning and knowledge.</p></article>
@@ -384,7 +502,7 @@ footer p,footer a{font-size:12px;color:var(--muted)}
  <div class="container center">
   <div class="section-label">THE ROAD AHEAD</div>
   <h2 class="section-title">Our Innovation Roadmap</h2>
-  <p class="section-desc">A forward-looking direction for the growth of MS INDUSTRIES. These are goals, not announced delivery dates.</p>
+  <p class="section-desc">A forward-looking direction for MS INDUSTRIES. These are goals, not announced delivery dates.</p>
   <div class="roadmap" style="text-align:left">
    <div class="road-item reveal"><strong>PHASE 01</strong><div><h3>Foundation</h3><p>Establish the company identity, core vision and initial software projects.</p></div></div>
    <div class="road-item reveal"><strong>PHASE 02</strong><div><h3>Product Development</h3><p>Continue developing JARVIS and explore useful AI-powered capabilities.</p></div></div>
@@ -396,13 +514,13 @@ footer p,footer a{font-size:12px;color:var(--muted)}
 
 <section>
  <div class="container">
-  <div class="banner reveal">
+  <div class="jarvis-feature reveal">
    <div>
     <div class="section-label">THE FUTURE STARTS WITH AN IDEA</div>
     <h2 class="section-title">Let's build what comes next.</h2>
-    <p class="section-desc">Explore our vision, follow our journey and connect with MS INDUSTRIES.</p>
+    <p class="section-desc">Have an idea, question or opportunity? Connect with MS INDUSTRIES.</p>
    </div>
-   <a class="btn primary" href="#contact">CONNECT WITH US</a>
+   <div><a class="btn primary" href="#contact">CONNECT WITH US</a></div>
   </div>
  </div>
 </section>
@@ -411,81 +529,16 @@ footer p,footer a{font-size:12px;color:var(--muted)}
  <div class="container">
   <div class="section-label">GET IN TOUCH</div>
   <h2 class="section-title">Connect with MS INDUSTRIES.</h2>
-  <p class="section-desc">Have a question, an idea or an opportunity to discuss? We'd be glad to hear from you.</p>
+  <p class="section-desc">For enquiries, ideas and collaboration discussions, reach out to us.</p>
   <div class="contact-grid">
    <div class="contact-box reveal">
     <h3>Contact Information</h3>
-    <p>For general enquiries and collaboration discussions, contact us through email.</p>
+    <p>We welcome general enquiries and collaboration discussions.</p>
     <p><strong>Email</strong><br><a href="mailto:mugeshsiven05@gmail.com">mugeshsiven05@gmail.com</a></p>
     <p><strong>Company</strong><br>MS INDUSTRIES</p>
     <p><strong>Focus</strong><br>Technology • AI • Innovation</p>
    </div>
    <form class="contact-box contact-form reveal" id="contactForm">
     <h3>Send an Enquiry</h3>
-    <p>This form opens your email application with your message prepared.</p>
-    <input id="name" type="text" placeholder="Your name" required>
-    <input id="email" type="email" placeholder="Your email address" required>
-    <input id="subject" type="text" placeholder="Subject" required>
-    <textarea id="message" placeholder="Tell us how we can help..." required></textarea>
-    <button class="btn primary" type="submit">PREPARE EMAIL</button>
-   </form>
-  </div>
- </div>
-</section>
-</main>
-
-<footer>
- <div class="container footer-row">
-  <div>
-   <a class="logo" href="#home">MS <span>INDUSTRIES</span></a>
-   <p style="margin-top:8px">Engineering the Future.</p>
-  </div>
-  <p>© <span id="year"></span> MS INDUSTRIES. All rights reserved.</p>
-  <p><a href="#home">Back to top ↑</a></p>
- </div>
-</footer>
-
-<script>
-const menuBtn = document.getElementById("menuBtn");
-const navLinks = document.getElementById("navLinks");
-
-menuBtn.addEventListener("click", () => {
-  navLinks.classList.toggle("open");
-  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
-});
-
-document.querySelectorAll(".nav-links a").forEach(link => {
-  link.addEventListener("click", () => {
-    navLinks.classList.remove("open");
-    menuBtn.textContent = "☰";
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {threshold:0.12});
-
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
-
-document.getElementById("contactForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("email").value.trim();
-  const subject = document.getElementById("subject").value.trim();
-  const message = document.getElementById("message").value.trim();
-
-  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-  const mailto = `mailto:mugeshsiven05@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = mailto;
-});
-</script>
-
-</body>
-</html>
+    <p>Your email application will open with your message prepared.</p>
+    <input id="name" type=
