@@ -4,504 +4,488 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050914">
-<title>MS INDUSTRY | Engineering Tomorrow</title>
+<meta name="theme-color" content="#050b16">
+<meta name="description" content="MS INDUSTRIES is a technology and innovation company focused on artificial intelligence, intelligent software, automation and next-generation digital solutions.">
+<title>MS INDUSTRIES | Engineering the Future</title>
+
 <style>
-:root{
- --bg:#050914;--panel:#0b1729;--cyan:#42e8ff;
- --blue:#527cff;--white:#edf7ff;--muted:#91a5bd;
- --border:rgba(89,207,255,.19);
+:root {
+  --bg:#050b16;
+  --panel:#0b1728;
+  --cyan:#00e5ff;
+  --blue:#3478ff;
+  --text:#f1f7ff;
+  --muted:#9aadc5;
+  --line:rgba(0,229,255,.16);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{
- background:var(--bg);color:var(--white);
- font-family:Arial,Helvetica,sans-serif;
- overflow-x:hidden;
+  background:var(--bg);color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.7;
+  overflow-x:hidden;
 }
-body:before{
- content:"";position:fixed;inset:0;z-index:-2;
- background:
- radial-gradient(circle at 15% 20%,#123c654d,transparent 35%),
- radial-gradient(circle at 85% 70%,#1746a444,transparent 40%),
- linear-gradient(135deg,#050914,#071326);
-}
-body:after{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background-image:linear-gradient(#ffffff06 1px,transparent 1px),
- linear-gradient(90deg,#ffffff06 1px,transparent 1px);
- background-size:55px 55px;
-}
-a{color:inherit;text-decoration:none}
-button,input{font:inherit}
-button{cursor:pointer}
-.hidden{display:none!important}
-.brand{font-weight:900;letter-spacing:3px}
-.brand span{color:var(--cyan)}
-.glow{color:var(--cyan);text-shadow:0 0 20px #42e8ff88}
-.kicker{
- color:var(--cyan);font-size:11px;letter-spacing:4px;
- text-transform:uppercase;margin-bottom:20px;
-}
-.btn{
- display:inline-block;padding:14px 23px;border-radius:7px;
- font-size:12px;font-weight:bold;letter-spacing:1px;
- transition:.3s;
-}
-.btn-primary{background:linear-gradient(100deg,var(--cyan),#7094ff);color:#04101b}
-.btn-outline{border:1px solid var(--border);color:white}
-.btn:hover{transform:translateY(-3px);box-shadow:0 0 24px #42e8ff30}
-section{padding:100px 8%;scroll-margin-top:80px}
-.section-title{font-size:clamp(30px,5vw,47px);margin-bottom:18px}
-.section-description{color:var(--muted);line-height:1.9;max-width:700px;margin-bottom:42px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{
- padding:28px;border:1px solid var(--border);border-radius:13px;
- background:linear-gradient(145deg,#10213a,#081323);
- transition:.3s;position:relative;overflow:hidden;
-}
-.card:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 15px 40px #0005}
-.card-icon{font-size:30px;margin-bottom:22px}
-.card h3{font-size:18px;margin-bottom:13px}
-.card p{font-size:13px;color:var(--muted);line-height:1.9}
-.tag{color:var(--cyan);font-size:10px;letter-spacing:2px;margin-bottom:14px}
-
-/* LOGIN */
-#auth{
- min-height:100vh;display:flex;align-items:center;
- justify-content:center;padding:22px;
-}
-.auth-wrap{width:100%;max-width:430px}
-.logo{text-align:center;margin-bottom:28px}
-.logo-symbol{
- width:76px;height:76px;border:1px solid var(--cyan);
- border-radius:23px;display:grid;place-items:center;
- margin:0 auto 17px;font-size:34px;color:var(--cyan);
- box-shadow:0 0 35px #42e8ff35;
- animation:pulse 3s infinite;
-}
-.logo h1{font-size:27px;letter-spacing:5px}
-.logo p{font-size:10px;letter-spacing:3px;color:var(--muted);margin-top:10px}
-.auth-card{
- padding:32px;border:1px solid var(--border);
- border-radius:19px;background:#0b1729ee;
- box-shadow:0 25px 90px #0008;backdrop-filter:blur(20px);
-}
-.auth-card h2{font-size:26px;margin-bottom:10px}
-.auth-card>p{color:var(--muted);font-size:13px;margin-bottom:26px}
-.field{margin-bottom:18px}
-.field label{display:block;font-size:12px;margin-bottom:9px;color:#b9d0e5}
-.field input{
- width:100%;padding:14px;background:#050e1c;
- border:1px solid var(--border);border-radius:8px;
- outline:none;color:white;
-}
-.field input:focus{border-color:var(--cyan)}
-.auth-button{
- width:100%;padding:15px;border:0;border-radius:8px;
- background:linear-gradient(100deg,var(--cyan),#7196ff);
- font-weight:900;color:#04101b;
-}
-.auth-switch{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}
-.text-button{background:none;border:0;color:var(--cyan)}
-.auth-note{font-size:11px;color:var(--muted);line-height:1.7;margin-top:19px;text-align:center}
-.auth-footer{text-align:center;color:#71849b;font-size:11px;margin-top:25px}
-
-/* WEBSITE HEADER */
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,90%);margin:auto}
 header{
- position:sticky;top:0;z-index:20;
- display:flex;align-items:center;justify-content:space-between;
- padding:19px 7%;border-bottom:1px solid var(--border);
- background:#050914ed;backdrop-filter:blur(18px);
+  position:fixed;top:0;width:100%;z-index:100;
+  background:rgba(5,11,22,.88);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
-nav{display:flex;align-items:center;gap:24px}
-nav a{font-size:12px;color:#b7c8da;transition:.2s}
-nav a:hover{color:var(--cyan)}
-.menu{display:none;background:none;border:0;color:white;font-size:25px}
-.logout{background:none;color:var(--cyan);border:1px solid var(--border);padding:9px 14px;border-radius:7px}
-
-/* HERO */
+.nav{
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:13px;color:#c3d3e7;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{
+  display:none;background:none;border:1px solid var(--line);
+  color:var(--cyan);padding:8px 12px;border-radius:8px;font-size:20px;
+}
 .hero{
- min-height:650px;display:flex;align-items:center;
- position:relative;overflow:hidden;
+  min-height:100vh;display:flex;align-items:center;position:relative;
+  padding:130px 0 90px;overflow:hidden;
+  background:
+  radial-gradient(ellipse at 75% 45%,rgba(0,125,255,.18),transparent 40%),
+  linear-gradient(135deg,#050b16,#08182b 65%,#050b16);
 }
-.hero-content{max-width:720px;position:relative;z-index:2}
-.hero h1{font-size:clamp(48px,8vw,88px);line-height:1.06;margin-bottom:25px}
-.hero p{max-width:600px;color:var(--muted);line-height:1.9;font-size:15px}
-.hero-actions{display:flex;gap:15px;flex-wrap:wrap;margin-top:32px}
+.hero:before{
+  content:"";position:absolute;inset:0;opacity:.22;
+  background-image:linear-gradient(rgba(0,229,255,.1) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(0,229,255,.1) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,black,transparent);
+}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.tag{
+  color:var(--cyan);font-size:12px;letter-spacing:4px;
+  font-weight:bold;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(43px,7vw,82px);line-height:1.08;letter-spacing:-2px}
+.hero h1 span{
+  background:linear-gradient(90deg,var(--cyan),#6e9fff);
+  -webkit-background-clip:text;color:transparent;
+}
+.hero p{max-width:650px;color:#b5c7dc;font-size:17px;margin:26px 0 32px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:13px 23px;border-radius:6px;
+  font-size:13px;font-weight:bold;letter-spacing:1px;
+  border:1px solid var(--cyan);transition:.3s;
+}
+.btn.primary{background:var(--cyan);color:#00121a}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,229,255,.2)}
+.btn.secondary{color:var(--cyan)}
 .hero-orb{
- position:absolute;width:370px;height:370px;border-radius:50%;
- right:8%;top:20%;border:1px solid #42e8ff55;
- box-shadow:0 0 70px #42e8ff12,inset 0 0 60px #42e8ff15;
- animation:float 6s ease-in-out infinite;
+  position:absolute;width:310px;height:310px;border-radius:50%;
+  right:9%;top:30%;border:1px solid rgba(0,229,255,.45);
+  box-shadow:0 0 60px rgba(0,229,255,.12),inset 0 0 60px rgba(0,229,255,.1);
+  animation:float 5s ease-in-out infinite;
 }
 .hero-orb:before,.hero-orb:after{
- content:"";position:absolute;border:1px solid #42e8ff55;border-radius:50%;
- inset:35px;transform:rotateX(65deg);
+  content:"";position:absolute;border:1px solid rgba(0,229,255,.3);
+  border-radius:50%;inset:25px;transform:rotateX(65deg) rotateY(20deg);
 }
-.hero-orb:after{inset:70px;transform:rotateY(65deg)}
+.hero-orb:after{inset:55px;transform:rotateX(-65deg) rotateY(-30deg)}
 .orb-core{
- position:absolute;inset:0;display:grid;place-items:center;
- color:var(--cyan);font-size:60px;text-shadow:0 0 35px var(--cyan);
+  position:absolute;inset:38%;border-radius:50%;
+  background:var(--cyan);box-shadow:0 0 35px var(--cyan);
 }
-.status{
- display:inline-flex;align-items:center;gap:9px;
- border:1px solid var(--border);padding:9px 14px;
- border-radius:30px;color:#b8d8e7;font-size:11px;margin-bottom:25px;
+@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
+section{padding:100px 0;position:relative}
+.section-label{color:var(--cyan);font-size:11px;letter-spacing:4px;font-weight:bold}
+.section-title{font-size:clamp(30px,4vw,47px);line-height:1.2;margin:13px 0 20px}
+.section-desc{color:var(--muted);max-width:720px}
+.center{text-align:center}
+.center .section-desc{margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:42px}
+.card{
+  background:linear-gradient(145deg,rgba(15,34,57,.95),rgba(7,17,31,.95));
+  border:1px solid var(--line);border-radius:12px;padding:27px;
+  transition:.35s;position:relative;overflow:hidden;
 }
-.status-dot{width:7px;height:7px;border-radius:50%;background:#48f5ad;box-shadow:0 0 10px #48f5ad}
-
-/* SPECIAL SECTIONS */
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:35px}
-.stat{padding:25px;border-left:2px solid var(--cyan);background:#0b1a2c}
-.stat strong{display:block;font-size:27px;color:var(--cyan);margin-bottom:8px}
+.card:hover{transform:translateY(-7px);border-color:var(--cyan)}
+.card-icon{font-size:30px;margin-bottom:15px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14px;color:var(--muted)}
+.about-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center}
+.about-visual{
+  min-height:350px;border:1px solid var(--line);border-radius:15px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(0,229,255,.12),transparent 60%),#091729;
+  position:relative;overflow:hidden;
+}
+.about-visual strong{font-size:clamp(30px,5vw,55px);letter-spacing:5px;color:var(--cyan)}
+.about-visual small{position:absolute;bottom:25px;color:var(--muted);letter-spacing:3px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.stat{padding:18px 8px;border:1px solid var(--line);border-radius:8px;text-align:center}
+.stat strong{display:block;color:var(--cyan);font-size:22px}
 .stat span{font-size:11px;color:var(--muted)}
-.jarvis-feature{
- display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
+.highlight{color:var(--cyan)}
+.product-card{padding:0}
+.product-art{
+  height:190px;display:grid;place-items:center;
+  background:radial-gradient(circle,rgba(0,229,255,.17),transparent 65%),#091729;
+  font-size:58px;border-bottom:1px solid var(--line);
 }
-.jarvis-visual{
- min-height:330px;border:1px solid var(--border);
- border-radius:18px;background:radial-gradient(circle,#123e5966,transparent 65%),#091526;
- display:grid;place-items:center;position:relative;overflow:hidden;
+.product-info{padding:25px}
+.status{display:inline-block;font-size:10px;color:var(--cyan);
+  border:1px solid var(--line);padding:4px 9px;border-radius:20px;margin-bottom:12px}
+.feature-list{list-style:none;margin-top:20px}
+.feature-list li{color:#c2d3e6;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:14px}
+.feature-list li:before{content:"✦";color:var(--cyan);margin-right:10px}
+.banner{
+  background:linear-gradient(110deg,#09233b,#0b1a31);
+  border:1px solid var(--line);border-radius:16px;padding:55px;
+  display:flex;justify-content:space-between;align-items:center;gap:25px;
 }
-.jarvis-core{
- width:150px;height:150px;border:2px solid var(--cyan);
- border-radius:50%;display:grid;place-items:center;
- color:var(--cyan);font-size:48px;
- box-shadow:0 0 45px #42e8ff55,inset 0 0 40px #42e8ff30;
- animation:pulse 3s infinite;
+.roadmap{max-width:800px;margin:45px auto 0}
+.road-item{display:grid;grid-template-columns:110px 1fr;gap:22px;padding:23px 0;border-bottom:1px solid var(--line)}
+.road-item strong{color:var(--cyan)}
+.road-item p{color:var(--muted);font-size:14px}
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;margin-top:40px}
+.contact-box{background:var(--panel);border:1px solid var(--line);padding:30px;border-radius:12px}
+.contact-box p{color:var(--muted);font-size:14px;margin:12px 0}
+.contact-box a{color:var(--cyan);word-break:break-word}
+.contact-form input,.contact-form textarea{
+  width:100%;padding:14px;margin-bottom:14px;background:#071323;
+  border:1px solid var(--line);border-radius:6px;color:white;font:inherit;
 }
-.jarvis-visual:before{
- content:"";position:absolute;width:230px;height:230px;
- border:1px dashed #42e8ff77;border-radius:50%;
- animation:spin 15s linear infinite;
-}
-.jarvis-visual:after{
- content:"J.A.R.V.I.S SYSTEM";position:absolute;bottom:25px;
- font-size:10px;letter-spacing:4px;color:var(--cyan);
-}
-.roadmap{border-left:1px solid var(--cyan);padding-left:25px;margin-left:10px}
-.roadmap-item{position:relative;margin-bottom:28px}
-.roadmap-item:before{
- content:"";position:absolute;left:-31px;top:3px;
- width:10px;height:10px;border-radius:50%;
- background:var(--cyan);box-shadow:0 0 12px var(--cyan);
-}
-.roadmap-item h3{font-size:15px;margin-bottom:8px}
-.roadmap-item p{font-size:12px;color:var(--muted);line-height:1.8}
-.contact-box{
- padding:40px;border:1px solid var(--border);
- border-radius:16px;background:linear-gradient(120deg,#10223b,#091424);
-}
-footer{
- padding:40px 8%;border-top:1px solid var(--border);
- color:var(--muted);font-size:12px;line-height:2;
- display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;
-}
-.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.contact-form textarea{min-height:130px;resize:vertical}
+footer{padding:35px 0;border-top:1px solid var(--line);background:#030812}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer p,footer a{font-size:12px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
-@keyframes pulse{50%{box-shadow:0 0 60px #42e8ff65,inset 0 0 40px #42e8ff25}}
-@keyframes float{50%{transform:translateY(-18px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-
-@media(max-width:900px){
- .hero-orb{right:-160px;opacity:.35}
- .jarvis-feature{grid-template-columns:1fr}
+@media(max-width:850px){
+ .hero-orb{right:-120px;opacity:.35}
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .about-layout,.contact-grid{grid-template-columns:1fr}
+ .banner{padding:35px;flex-direction:column;align-items:flex-start}
 }
-@media(max-width:760px){
- header{padding:16px 5%}
- .menu{display:block}
- nav{
-  display:none;position:absolute;top:64px;left:0;right:0;
-  background:#081426;padding:25px;flex-direction:column;
-  align-items:flex-start;border-bottom:1px solid var(--border);
+@media(max-width:650px){
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;width:100%;
+  background:#071323;padding:20px;flex-direction:column;align-items:flex-start;
+  border-bottom:1px solid var(--line);
  }
- nav.open{display:flex}
- section{padding:70px 6%}
- .hero{min-height:580px}
- .hero-orb{width:270px;height:270px;top:35%;right:-130px}
- .auth-card{padding:25px 20px}
- footer{flex-direction:column}
-}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
- .reveal{opacity:1;transform:none}
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:48px}
+ section{padding:75px 0}
+ .stats{grid-template-columns:1fr 1fr 1fr}
+ .road-item{grid-template-columns:80px 1fr;gap:10px}
 }
 </style>
 </head>
+
 <body>
 
-<!-- LOGIN FIRST: PREVIEW ONLY -->
-<div id="auth">
- <div class="auth-wrap">
-  <div class="logo">
-   <div class="logo-symbol">M</div>
-   <h1 class="brand">MS <span>INDUSTRY</span></h1>
-   <p>INNOVATION · TECHNOLOGY · FUTURE</p>
-  </div>
-  <div class="auth-card">
-   <div id="loginPanel">
-    <div class="kicker">SECURE ACCESS PORTAL</div>
-    <h2>Welcome Back to MS INDUSTRIES.</h2>
-    <p>Enter the world of MS INDUSTRY.</p>
-    <form id="loginForm">
-     <div class="field">
-      <label>Email Address</label>
-      <input type="email" id="loginEmail" placeholder="Enter your email" required>
-     </div>
-     <div class="field">
-      <label>Password</label>
-      <input type="password" id="loginPassword" placeholder="Enter your password" required>
-     </div>
-     <button class="auth-button">SIGN IN →</button>
-    </form>
-    <div class="auth-switch">
-     New to MS INDUSTRY?
-     <button class="text-button" id="registerShow">Create Account</button>
-    </div>
-   </div>
-   <div id="registerPanel" class="hidden">
-    <div class="kicker">JOIN OUR ECOSYSTEM</div>
-    <h2>Create Account.</h2>
-    <p>Become part of our technology community.</p>
-    <form id="registerForm">
-     <div class="field"><label>Full Name</label><input required placeholder="Your name"></div>
-     <div class="field"><label>Email Address</label><input type="email" required placeholder="Your email"></div>
-     <div class="field"><label>Password</label><input type="password" minlength="8" required placeholder="Create password"></div>
-     <button class="auth-button">CREATE ACCOUNT →</button>
-    </form>
-    <div class="auth-switch">
-     Already registered?
-     <button class="text-button" id="loginShow">Sign In</button>
-    </div>
-   </div>
-   <div class="auth-note" id="authNote">
-    Design preview only. Real authentication and Google login will be connected later.
-   </div>
-  </div>
-  <div class="auth-footer">© 2026 MS INDUSTRY · ALL RIGHTS RESERVED</div>
- </div>
-</div>
-
-<!-- COMPANY WEBSITE -->
-<div id="website" class="hidden">
 <header>
- <div class="brand">MS <span>INDUSTRY</span></div>
- <button class="menu" id="menuButton">☰</button>
- <nav id="navigation">
-  <a href="#home">HOME</a>
-  <a href="#about">ABOUT</a>
-  <a href="#technology">TECHNOLOGY</a>
-  <a href="#products">PRODUCTS</a>
-  <a href="#jarvis">JARVIS</a>
-  <a href="#research">RESEARCH</a>
-  <a href="#contact">CONTACT</a>
-  <button class="logout" id="logoutButton">EXIT</button>
- </nav>
+ <div class="container nav">
+  <a class="logo" href="#home">MS <span>INDUSTRIES</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">HOME</a>
+   <a href="#about">ABOUT</a>
+   <a href="#technology">TECHNOLOGY</a>
+   <a href="#products">PROJECTS</a>
+   <a href="#roadmap">ROADMAP</a>
+   <a href="#contact">CONTACT</a>
+  </nav>
+ </div>
 </header>
 
+<main>
 <section class="hero" id="home">
- <div class="hero-orb"><div class="orb-core">M</div></div>
- <div class="hero-content">
-  <div class="status"><span class="status-dot"></span> BUILDING THE NEXT GENERATION</div>
-  <div class="kicker">WELCOME TO MS INDUSTRY</div>
-  <h1>Engineering<br>the <span class="glow">Future.</span></h1>
-  <p>
-   We imagine, engineer and develop intelligent technologies
-   that move the digital world forward. From artificial intelligence
-   to next-generation software, our journey starts with innovation.
-  </p>
-  <div class="hero-actions">
-   <a href="#products" class="btn btn-primary">EXPLORE OUR PRODUCTS</a>
-   <a href="#about" class="btn btn-outline">DISCOVER OUR COMPANY</a>
-  </div>
- </div>
-</section>
-
-<section id="about" class="reveal">
- <div class="kicker">WHO WE ARE</div>
- <h2 class="section-title">Beyond Technology.<br><span class="glow">Beyond Limits.</span></h2>
- <p class="section-description">
-  MS INDUSTRY is a technology and innovation company initiative
-  focused on building intelligent applications, modern software
-  and future-oriented digital experiences.
- </p>
- <div class="grid">
-  <div class="card"><div class="card-icon">🎯</div><h3>Our Mission</h3><p>Turn ambitious ideas into meaningful technology that can make a difference.</p></div>
-  <div class="card"><div class="card-icon">🌌</div><h3>Our Vision</h3><p>Build an intelligent and connected future where technology empowers people.</p></div>
-  <div class="card"><div class="card-icon">⚡</div><h3>Our Philosophy</h3><p>Think beyond boundaries. Build with purpose. Improve without stopping.</p></div>
- </div>
- <div class="stats">
-  <div class="stat"><strong>AI</strong><span>INTELLIGENT TECHNOLOGY</span></div>
-  <div class="stat"><strong>R&D</strong><span>RESEARCH & DEVELOPMENT</span></div>
-  <div class="stat"><strong>∞</strong><span>ROOM FOR INNOVATION</span></div>
- </div>
-</section>
-
-<section id="technology" class="reveal">
- <div class="kicker">OUR TECHNOLOGY UNIVERSE</div>
- <h2 class="section-title">The Technologies We Explore.</h2>
- <p class="section-description">Our areas of development, engineering and exploration.</p>
- <div class="grid">
-  <div class="card"><div class="card-icon">🧠</div><h3>Artificial Intelligence</h3><p>AI assistants, conversational systems and intelligent integrations.</p></div>
-  <div class="card"><div class="card-icon">📱</div><h3>Mobile Engineering</h3><p>Android applications and intelligent mobile experiences.</p></div>
-  <div class="card"><div class="card-icon">⚙️</div><h3>Automation</h3><p>Smarter workflows and connected digital operations.</p></div>
-  <div class="card"><div class="card-icon">💻</div><h3>Software Development</h3><p>Modern software and digital platforms designed with purpose.</p></div>
-  <div class="card"><div class="card-icon">☁️</div><h3>Cloud Systems</h3><p>Exploring connected services and scalable infrastructure.</p></div>
-  <div class="card"><div class="card-icon">🔐</div><h3>Digital Security</h3><p>Exploring secure architectures and privacy-conscious products.</p></div>
- </div>
-</section>
-
-<section id="products" class="reveal">
- <div class="kicker">OUR PRODUCTS</div>
- <h2 class="section-title">Innovation in Action.</h2>
- <p class="section-description">Discover the products we are developing and the ideas shaping our future.</p>
- <div class="grid">
-  <div class="card">
-   <div class="card-icon">🤖</div>
-   <div class="tag">FLAGSHIP PRODUCT · IN DEVELOPMENT</div>
-   <h3>JARVIS AI</h3>
-   <p>An intelligent personal Android assistant combining AI conversations, voice commands, useful phone controls, search and productivity features.</p>
-   <br><a href="#jarvis" class="btn btn-outline">EXPLORE JARVIS →</a>
-  </div>
-  <div class="card">
-   <div class="card-icon">🚀</div>
-   <div class="tag">FUTURE INITIATIVES</div>
-   <h3>What's Next?</h3>
-   <p>New software products, intelligent services and technology experiments will be introduced as development progresses.</p>
-  </div>
- </div>
-</section>
-
-<section id="jarvis" class="reveal">
- <div class="kicker">FLAGSHIP PROJECT</div>
- <div class="jarvis-feature">
-  <div>
-   <div class="tag">PROJECT J.A.R.V.I.S</div>
-   <h2 class="section-title">Meet Your<br><span class="glow">Intelligent Assistant.</span></h2>
-   <p class="section-description">
-    JARVIS is our vision for a smarter personal assistant.
-    It is being developed for Android with voice interaction,
-    AI-powered conversations and useful device capabilities.
+ <div class="container">
+  <div class="hero-content">
+   <div class="tag">INNOVATION • TECHNOLOGY • FUTURE</div>
+   <h1>WELCOME TO<br>MS <span>INDUSTRIES</span></h1>
+   <p>
+    We are building tomorrow through intelligent technology,
+    artificial intelligence, software innovation and next-generation
+    digital solutions. Our vision is to turn ambitious ideas into reality.
    </p>
-   <div class="grid">
-    <div class="card"><h3>Voice Interaction</h3><p>Interact through voice commands.</p></div>
-    <div class="card"><h3>AI Conversations</h3><p>Connect with supported AI providers.</p></div>
-    <div class="card"><h3>Smart Search</h3><p>Find information and explore the web.</p></div>
-    <div class="card"><h3>Productivity</h3><p>Reminders, history and useful shortcuts.</p></div>
-    <div class="card"><h3>Personal Memory</h3><p>Saved facts and personal context.</p></div>
-    <div class="card"><h3>Secure Notes</h3><p>A private notes vault under development.</p></div>
+   <div class="actions">
+    <a class="btn primary" href="#about">EXPLORE OUR WORLD</a>
+    <a class="btn secondary" href="#products">OUR PROJECTS</a>
    </div>
   </div>
-  <div class="jarvis-visual"><div class="jarvis-core">J</div></div>
+ </div>
+ <div class="hero-orb"><div class="orb-core"></div></div>
+</section>
+
+<section id="about">
+ <div class="container about-layout">
+  <div class="reveal">
+   <div class="section-label">WHO WE ARE</div>
+   <h2 class="section-title">Building technology for a smarter tomorrow.</h2>
+   <p class="section-desc">
+    MS INDUSTRIES is an emerging technology company focused on
+    exploring and developing innovative digital products. We aim
+    to bring together intelligent software, automation and modern
+    engineering to solve real-world problems.
+   </p>
+   <p class="section-desc" style="margin-top:15px">
+    From AI-powered assistants to future-ready software platforms,
+    our focus is on creating useful, accessible and forward-thinking
+    technology.
+   </p>
+   <div class="stats">
+    <div class="stat"><strong>AI</strong><span>INTELLIGENCE</span></div>
+    <div class="stat"><strong>R&D</strong><span>INNOVATION</span></div>
+    <div class="stat"><strong>∞</strong><span>POSSIBILITIES</span></div>
+   </div>
+  </div>
+  <div class="about-visual reveal">
+   <strong>MSI.</strong>
+   <small>ENGINEERING THE FUTURE</small>
+  </div>
  </div>
 </section>
 
-<section id="research" class="reveal">
- <div class="kicker">THE ROAD AHEAD</div>
- <h2 class="section-title">Our Innovation Roadmap.</h2>
- <p class="section-description">A look at the areas we are exploring. These are development directions, not promises of completed features.</p>
- <div class="roadmap">
-  <div class="roadmap-item"><h3>Intelligent Applications</h3><p>Build useful AI-powered applications and experiences.</p></div>
-  <div class="roadmap-item"><h3>Connected Ecosystem</h3><p>Explore shared accounts and connected product experiences.</p></div>
-  <div class="roadmap-item"><h3>Advanced Automation</h3><p>Research intelligent workflows and device integrations.</p></div>
-  <div class="roadmap-item"><h3>Future Technologies</h3><p>Continue researching and experimenting with emerging technology.</p></div>
+<section id="mission" style="background:#071120">
+ <div class="container center">
+  <div class="section-label">OUR FOUNDATION</div>
+  <h2 class="section-title">Vision. Mission. Innovation.</h2>
+  <p class="section-desc">The principles guiding the future of MS INDUSTRIES.</p>
+  <div class="grid">
+   <article class="card reveal">
+    <div class="card-icon">◎</div>
+    <h3>Our Vision</h3>
+    <p>To become a recognized technology company creating intelligent products that make everyday life and work smarter.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">⌘</div>
+    <h3>Our Mission</h3>
+    <p>To research, design and develop practical technology solutions with a focus on quality, usability and innovation.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">✧</div>
+    <h3>Our Values</h3>
+    <p>Creativity, continuous learning, responsible innovation, reliability and a commitment to meaningful progress.</p>
+   </article>
+  </div>
  </div>
 </section>
 
-<section id="contact" class="reveal">
- <div class="contact-box">
-  <div class="kicker">CONNECT WITH US</div>
-  <h2 class="section-title">Let's Build<br><span class="glow">Something Extraordinary.</span></h2>
-  <p class="section-description">
-   Have an idea, business enquiry or collaboration opportunity?
-   We would love to hear from you.
-  </p>
-  <a class="btn btn-primary" href="mailto:mugeshsiven05@gmail.com">CONTACT MS INDUSTRY →</a>
+<section id="technology">
+ <div class="container center">
+  <div class="section-label">WHAT WE EXPLORE</div>
+  <h2 class="section-title">Technology & Innovation</h2>
+  <p class="section-desc">Our areas of interest and development as we work towards future-ready solutions.</p>
+  <div class="grid">
+   <article class="card reveal">
+    <div class="card-icon">🤖</div>
+    <h3>Artificial Intelligence</h3>
+    <p>Intelligent assistants, conversational systems, AI-powered workflows and useful automation experiences.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">⚙️</div>
+    <h3>Software Engineering</h3>
+    <p>Modern applications, digital platforms and software designed around real user needs.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">☁️</div>
+    <h3>Cloud Technology</h3>
+    <p>Exploring connected services, scalable infrastructure and secure digital experiences.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">🔗</div>
+    <h3>Smart Automation</h3>
+    <p>Reducing repetitive work through intelligent processes and connected systems.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">🛡️</div>
+    <h3>Digital Security</h3>
+    <p>Building with privacy, responsible data handling and security-conscious design in mind.</p>
+   </article>
+   <article class="card reveal">
+    <div class="card-icon">🚀</div>
+    <h3>Future Research</h3>
+    <p>Experimenting with emerging technologies and turning promising ideas into practical projects.</p>
+   </article>
+  </div>
  </div>
 </section>
+
+<section id="products" style="background:#071120">
+ <div class="container">
+  <div class="center">
+   <div class="section-label">OUR PROJECTS</div>
+   <h2 class="section-title">Ideas becoming technology.</h2>
+   <p class="section-desc">A look at the products and concepts being explored under MS INDUSTRIES.</p>
+  </div>
+  <div class="grid">
+   <article class="card product-card reveal">
+    <div class="product-art">◉</div>
+    <div class="product-info">
+     <span class="status">FLAGSHIP PROJECT • IN DEVELOPMENT</span>
+     <h3>JARVIS AI</h3>
+     <p>An intelligent personal assistant concept designed to bring conversation, information and device interaction together.</p>
+     <ul class="feature-list">
+      <li>AI-powered conversations</li>
+      <li>Voice-based interaction</li>
+      <li>Information and search assistance</li>
+      <li>Smart device interaction concepts</li>
+     </ul>
+    </div>
+   </article>
+   <article class="card product-card reveal">
+    <div class="product-art">⌘</div>
+    <div class="product-info">
+     <span class="status">FUTURE CONCEPT</span>
+     <h3>Digital Ecosystem</h3>
+     <p>A future direction exploring connected products, services and unified digital experiences.</p>
+     <ul class="feature-list">
+      <li>Connected platforms</li>
+      <li>Unified user experiences</li>
+      <li>Intelligent workflows</li>
+      <li>Cross-device possibilities</li>
+     </ul>
+    </div>
+   </article>
+   <article class="card product-card reveal">
+    <div class="product-art">✧</div>
+    <div class="product-info">
+     <span class="status">RESEARCH AREA</span>
+     <h3>NextGen Technologies</h3>
+     <p>Research into emerging ideas and technologies that may shape the next generation of digital products.</p>
+     <ul class="feature-list">
+      <li>Emerging technology research</li>
+      <li>Experimental prototypes</li>
+      <li>Product design exploration</li>
+      <li>Continuous improvement</li>
+     </ul>
+    </div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section id="industries">
+ <div class="container center">
+  <div class="section-label">WHERE WE AIM TO MAKE AN IMPACT</div>
+  <h2 class="section-title">Technology without boundaries.</h2>
+  <p class="section-desc">Areas where our future products and research could create useful possibilities.</p>
+  <div class="grid">
+   <article class="card reveal"><div class="card-icon">🏢</div><h3>Business</h3><p>Smarter digital workflows and productivity tools.</p></article>
+   <article class="card reveal"><div class="card-icon">🎓</div><h3>Education</h3><p>Accessible technology for learning and knowledge.</p></article>
+   <article class="card reveal"><div class="card-icon">🏠</div><h3>Everyday Life</h3><p>Useful intelligent tools for daily activities.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="roadmap" style="background:#071120">
+ <div class="container center">
+  <div class="section-label">THE ROAD AHEAD</div>
+  <h2 class="section-title">Our Innovation Roadmap</h2>
+  <p class="section-desc">A forward-looking direction for the growth of MS INDUSTRIES. These are goals, not announced delivery dates.</p>
+  <div class="roadmap" style="text-align:left">
+   <div class="road-item reveal"><strong>PHASE 01</strong><div><h3>Foundation</h3><p>Establish the company identity, core vision and initial software projects.</p></div></div>
+   <div class="road-item reveal"><strong>PHASE 02</strong><div><h3>Product Development</h3><p>Continue developing JARVIS and explore useful AI-powered capabilities.</p></div></div>
+   <div class="road-item reveal"><strong>PHASE 03</strong><div><h3>Connected Ecosystem</h3><p>Explore secure accounts, connected services and a unified digital experience.</p></div></div>
+   <div class="road-item reveal"><strong>PHASE 04</strong><div><h3>Expansion</h3><p>Explore new products, collaborations and opportunities in emerging technology.</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="banner reveal">
+   <div>
+    <div class="section-label">THE FUTURE STARTS WITH AN IDEA</div>
+    <h2 class="section-title">Let's build what comes next.</h2>
+    <p class="section-desc">Explore our vision, follow our journey and connect with MS INDUSTRIES.</p>
+   </div>
+   <a class="btn primary" href="#contact">CONNECT WITH US</a>
+  </div>
+ </div>
+</section>
+
+<section id="contact">
+ <div class="container">
+  <div class="section-label">GET IN TOUCH</div>
+  <h2 class="section-title">Connect with MS INDUSTRIES.</h2>
+  <p class="section-desc">Have a question, an idea or an opportunity to discuss? We'd be glad to hear from you.</p>
+  <div class="contact-grid">
+   <div class="contact-box reveal">
+    <h3>Contact Information</h3>
+    <p>For general enquiries and collaboration discussions, contact us through email.</p>
+    <p><strong>Email</strong><br><a href="mailto:mugeshsiven05@gmail.com">mugeshsiven05@gmail.com</a></p>
+    <p><strong>Company</strong><br>MS INDUSTRIES</p>
+    <p><strong>Focus</strong><br>Technology • AI • Innovation</p>
+   </div>
+   <form class="contact-box contact-form reveal" id="contactForm">
+    <h3>Send an Enquiry</h3>
+    <p>This form opens your email application with your message prepared.</p>
+    <input id="name" type="text" placeholder="Your name" required>
+    <input id="email" type="email" placeholder="Your email address" required>
+    <input id="subject" type="text" placeholder="Subject" required>
+    <textarea id="message" placeholder="Tell us how we can help..." required></textarea>
+    <button class="btn primary" type="submit">PREPARE EMAIL</button>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
 
 <footer>
- <div>
-  <div class="brand">MS <span>INDUSTRY</span></div>
-  <p>INNOVATION · TECHNOLOGY · FUTURE</p>
- </div>
- <div>
-  <p>© 2026 MS INDUSTRY. ALL RIGHTS RESERVED.</p>
-  <p>Building tomorrow, today.</p>
+ <div class="container footer-row">
+  <div>
+   <a class="logo" href="#home">MS <span>INDUSTRIES</span></a>
+   <p style="margin-top:8px">Engineering the Future.</p>
+  </div>
+  <p>© <span id="year"></span> MS INDUSTRIES. All rights reserved.</p>
+  <p><a href="#home">Back to top ↑</a></p>
  </div>
 </footer>
-</div>
 
 <script>
-const auth=document.getElementById("auth");
-const website=document.getElementById("website");
-const loginPanel=document.getElementById("loginPanel");
-const registerPanel=document.getElementById("registerPanel");
-const note=document.getElementById("authNote");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-function showLogin(){
- registerPanel.classList.add("hidden");
- loginPanel.classList.remove("hidden");
-}
-function showRegister(){
- loginPanel.classList.add("hidden");
- registerPanel.classList.remove("hidden");
-}
-document.getElementById("registerShow").onclick=showRegister;
-document.getElementById("loginShow").onclick=showLogin;
-
-/* TEMPORARY DESIGN PREVIEW ONLY.
-   No passwords are stored or checked.
-   Replace this demo flow when real authentication is built.
-*/
-document.getElementById("loginForm").onsubmit=e=>{
- e.preventDefault();
- note.textContent="Preview mode: this is not a real account login.";
-};
-document.getElementById("registerForm").onsubmit=e=>{
- e.preventDefault();
- note.textContent="Registration is a visual preview. Secure account creation will be added later.";
-};
-
-function openWebsite(){
- auth.classList.add("hidden");
- website.classList.remove("hidden");
- window.scrollTo(0,0);
-}
-function exitWebsite(){
- website.classList.add("hidden");
- auth.classList.remove("hidden");
- showLogin();
- window.scrollTo(0,0);
-}
-document.getElementById("logoutButton").onclick=exitWebsite;
-document.getElementById("menuButton").onclick=()=>{
- document.getElementById("navigation").classList.toggle("open");
-};
-document.querySelectorAll("nav a").forEach(a=>{
- a.addEventListener("click",()=>{
-  document.getElementById("navigation").classList.remove("open");
- });
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuBtn.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
 });
 
-/* Scroll reveal */
-const observer=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting) entry.target.classList.add("visible");
- });
-},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuBtn.textContent = "☰";
+  });
+});
 
-/* Temporary preview entry:
-   Remove this button and use secure authentication before launch.
-*/
-const preview=document.createElement("button");
-preview.textContent="PREVIEW WEBSITE";
-preview.className="text-button";
-preview.style.cssText="display:block;margin:12px auto 0;font-size:11px;letter-spacing:1px";
-preview.onclick=openWebsite;
-document.querySelector(".auth-card").appendChild(preview);
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const subject = document.getElementById("subject").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+  const mailto = `mailto:mugeshsiven05@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailto;
+});
 </script>
+
 </body>
 </html>
