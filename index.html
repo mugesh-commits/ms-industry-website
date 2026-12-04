@@ -635,7 +635,7 @@ footer p,footer a{
 
   <a class="logo" href="#home" aria-label="MS INDUSTRIES home">
    <img
-    src="assets/ms-industries-logo.png"
+    src="assets/file_00000000bd008211a8ab0e56a51b4c07.png"
     alt="MS INDUSTRIES"
     class="site-logo">
   </a>
@@ -1053,4 +1053,261 @@ footer p,footer a{
     </div>
    </div>
 
-   <div class="road-it
+   <div class="road-item reveal">
+    <strong>PHASE 03</strong>
+    <div>
+     <h3>Testing & Improvement</h3>
+     <p>
+      Test product features, improve reliability
+      and refine the user experience.
+     </p>
+    </div>
+   </div>
+
+   <div class="road-item reveal">
+    <strong>PHASE 04</strong>
+    <div>
+     <h3>Future Expansion</h3>
+     <p>
+      Explore new digital products, connected
+      services and wider technology opportunities.
+     </p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+ <div class="container">
+
+  <div class="center">
+   <div class="section-label">GET IN TOUCH</div>
+   <h2 class="section-title">
+    Let's build the <span class="highlight">future.</span>
+   </h2>
+   <p class="section-desc">
+    Have a question, idea or collaboration opportunity?
+    We'd be glad to hear from you.
+   </p>
+  </div>
+
+  <div class="contact-grid">
+
+   <div class="contact-box reveal">
+    <h3>Connect with MS INDUSTRIES</h3>
+
+    <p>
+     For general enquiries, project discussions
+     and collaboration opportunities, contact us.
+    </p>
+
+    <p><strong>Email:</strong></p>
+    <a href="mailto:mugeshsiven05@gmail.com">
+     mugeshsiven05@gmail.com
+    </a>
+
+    <p style="margin-top:25px">
+     <strong>Our Focus</strong><br>
+     Artificial Intelligence<br>
+     Software Development<br>
+     Digital Innovation
+    </p>
+   </div>
+
+   <div class="contact-box reveal">
+    <h3>Send an Enquiry</h3>
+
+    <form class="contact-form" id="contactForm">
+
+     <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="Your name"
+      autocomplete="name"
+      required>
+
+     <input
+      type="email"
+      id="email"
+      name="email"
+      placeholder="Your email address"
+      autocomplete="email"
+      required>
+
+     <input
+      type="text"
+      id="subject"
+      name="subject"
+      placeholder="Subject"
+      required>
+
+     <textarea
+      id="message"
+      name="message"
+      placeholder="Write your message..."
+      required></textarea>
+
+     <button type="submit" class="btn primary">
+      SEND ENQUIRY
+     </button>
+
+     <p class="form-note">
+      Your email application will open with your enquiry ready to send.
+     </p>
+
+    </form>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+ <div class="container footer-row">
+
+  <a href="#home" aria-label="MS INDUSTRIES home">
+   <img
+    src="assets/file_00000000bd008211a8ab0e56a51b4c07.png"
+    alt="MS INDUSTRIES"
+    class="footer-logo">
+  </a>
+
+  <p>
+   © <span id="year"></span> MS INDUSTRIES.
+   All rights reserved.
+  </p>
+
+  <a href="#home">BACK TO TOP ↑</a>
+
+ </div>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function(){
+
+ const isOpen = navLinks.classList.toggle("open");
+
+ menuBtn.setAttribute("aria-expanded", String(isOpen));
+ menuBtn.setAttribute(
+  "aria-label",
+  isOpen ? "Close navigation" : "Open navigation"
+ );
+
+ menuBtn.textContent = isOpen ? "✕" : "☰";
+
+});
+
+/* CLOSE MENU AFTER CLICKING A LINK */
+
+document.querySelectorAll(".nav-links a").forEach(function(link){
+
+ link.addEventListener("click", function(){
+
+  navLinks.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded","false");
+  menuBtn.setAttribute("aria-label","Open navigation");
+  menuBtn.textContent = "☰";
+
+ });
+
+});
+
+/* SCROLL REVEAL ANIMATION */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if("IntersectionObserver" in window){
+
+ const observer = new IntersectionObserver(function(entries){
+
+  entries.forEach(function(entry){
+
+   if(entry.isIntersecting){
+
+    entry.target.classList.add("visible");
+    observer.unobserve(entry.target);
+
+   }
+
+  });
+
+ },{
+  threshold:0.12
+ });
+
+ revealElements.forEach(function(element){
+  observer.observe(element);
+ });
+
+}else{
+
+ revealElements.forEach(function(element){
+  element.classList.add("visible");
+ });
+
+}
+
+/* FOOTER YEAR */
+
+document.getElementById("year").textContent =
+ new Date().getFullYear();
+
+/* CONTACT FORM */
+
+document.getElementById("contactForm").addEventListener(
+ "submit",
+ function(event){
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const subject = document.getElementById("subject").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if(!name || !email || !subject || !message){
+   alert("Please complete all fields.");
+   return;
+  }
+
+  const recipient = "mugeshsiven05@gmail.com";
+
+  const emailSubject = encodeURIComponent(
+   "MS INDUSTRIES Enquiry: " + subject
+  );
+
+  const emailBody = encodeURIComponent(
+   "Name: " + name +
+   "\nEmail: " + email +
+   "\n\nMessage:\n" + message
+  );
+
+  const mailtoLink =
+   "mailto:" + recipient +
+   "?subject=" + emailSubject +
+   "&body=" + emailBody;
+
+  window.location.href = mailtoLink;
+
+ }
+);
+</script>
+
+</body>
+</html>
